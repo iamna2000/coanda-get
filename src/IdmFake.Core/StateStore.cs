@@ -1,4 +1,4 @@
-using System.Text.Encodings.Web;
+﻿using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -114,6 +114,9 @@ public sealed class ManagerSettings
 
     public string DefaultSaveDirectory { get; set; } =
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
+
+    /// <summary>Tự tìm bản phát hành mới trên GitHub khi mở app và mỗi 6 giờ.</summary>
+    public bool CheckForUpdates { get; set; } = true;
 
     public ManagerSettings Normalize()
     {

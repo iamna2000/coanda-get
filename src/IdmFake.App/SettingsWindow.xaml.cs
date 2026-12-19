@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using IdmFake.Core;
 using Microsoft.Win32;
 
@@ -13,6 +13,7 @@ public partial class SettingsWindow : Window
         ConnectionsBox.Text = current.ConnectionsPerDownload.ToString();
         SpeedBox.Text = current.SpeedLimitKBps.ToString();
         FolderBox.Text = current.DefaultSaveDirectory;
+        UpdatesBox.IsChecked = current.CheckForUpdates;
         Loaded += (_, _) => ConcurrentBox.Focus();
     }
 
@@ -52,6 +53,7 @@ public partial class SettingsWindow : Window
             ConnectionsPerDownload = connections,
             SpeedLimitKBps = speed,
             DefaultSaveDirectory = FolderBox.Text.Trim(),
+            CheckForUpdates = UpdatesBox.IsChecked == true,
         };
         DialogResult = true;
     }

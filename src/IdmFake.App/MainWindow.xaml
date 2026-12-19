@@ -63,7 +63,8 @@
         </Grid.RowDefinitions>
 
         <!-- Thanh công cụ -->
-        <Border Grid.Row="0" Background="{StaticResource BgBrush}" BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,0,0,1" Padding="14,10">
+        <StackPanel Grid.Row="0">
+        <Border Background="{StaticResource BgBrush}" BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,0,0,1" Padding="14,10">
             <DockPanel LastChildFill="False">
                 <Button Content="Thêm link" Style="{StaticResource PrimaryButton}" Command="local:MainWindow.AddCommand" ToolTip="Ctrl+N" Margin="0,0,12,0"/>
                 <Button Content="Cài đặt" DockPanel.Dock="Right" Command="local:MainWindow.SettingsCommand" ToolTip="Ctrl+,"/>
@@ -82,6 +83,20 @@
                            Foreground="{StaticResource MutedTextBrush}" VerticalAlignment="Center" Visibility="Collapsed"/>
             </DockPanel>
         </Border>
+
+        <!-- Báo bản mới: chỉ hiện khi đã tải sẵn bản mới hoặc cần tự tải (xem UpdateController). -->
+        <Border x:Name="UpdateBanner" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource DividerBrush}"
+                BorderThickness="0,0,0,1" Padding="14,8" Visibility="Collapsed">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="UpdatePrimaryButton" Style="{StaticResource PrimaryButton}" Click="OnUpdatePrimary" Margin="12,0,8,0"/>
+                    <Button x:Name="UpdateNotesButton" Content="Xem thay đổi" Click="OnUpdateNotes" Margin="0,0,8,0"/>
+                    <Button Content="Để sau" Click="OnUpdateDismiss"/>
+                </StackPanel>
+                <TextBlock x:Name="UpdateText" VerticalAlignment="Center" TextWrapping="Wrap"/>
+            </DockPanel>
+        </Border>
+        </StackPanel>
 
         <!-- Danh sách -->
         <Grid Grid.Row="1">

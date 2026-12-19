@@ -1,4 +1,4 @@
-<Window x:Class="IdmFake.App.SettingsWindow"
+﻿<Window x:Class="IdmFake.App.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Style="{StaticResource AppWindow}"
@@ -21,6 +21,8 @@
             <Button DockPanel.Dock="Right" Content="Chọn..." Margin="8,0,0,0" Click="OnBrowse"/>
             <TextBox x:Name="FolderBox"/>
         </DockPanel>
+
+        <CheckBox x:Name="UpdatesBox" Content="Tự kiểm tra và tải bản mới" Margin="0,12,0,0"/>
 
         <TextBlock x:Name="ErrorText" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
 

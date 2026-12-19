@@ -465,5 +465,6 @@ public sealed class DownloadManager : IDisposable
         ConnectionsPerDownload = s.ConnectionsPerDownload,
         SpeedLimitKBps = s.SpeedLimitKBps,
         DefaultSaveDirectory = s.DefaultSaveDirectory,
+        CheckForUpdates = s.CheckForUpdates,
     };
 }

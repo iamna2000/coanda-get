@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -23,16 +23,19 @@ public partial class MainWindow : Window
     public static readonly RoutedUICommand SettingsCommand = new("Cài đặt", nameof(SettingsCommand), typeof(MainWindow));
 
     private readonly DownloadManager _manager;
+    private readonly UpdateController _updates;
     private readonly DispatcherTimer _timer;
     private readonly Stopwatch _clock = Stopwatch.StartNew();
     private readonly Dictionary<Guid, DownloadRowViewModel> _rowsById = new();
     private BrowserBridgeServer? _bridge;
     private bool _closingSaved;
 
-    public MainWindow(DownloadManager manager)
+    public MainWindow(DownloadManager manager, UpdateController updates)
     {
         _manager = manager;
+        _updates = updates;
         InitializeComponent();
+        _updates.Changed += () => Dispatcher.BeginInvoke(ShowUpdateBanner);
         // 500 ms đủ mượt cho tốc độ/tiến độ mà không tốn CPU khi tải nhiều tệp.
         _timer = new DispatcherTimer(TimeSpan.FromMilliseconds(500), DispatcherPriority.Background, (_, _) => RefreshRows(), Dispatcher);
         _manager.Changed += () => Dispatcher.BeginInvoke(RefreshRows);
@@ -287,6 +290,51 @@ public partial class MainWindow : Window
             Process.Start("explorer.exe", $"/select,\"{row.FullPath}\"");
         else if (Directory.Exists(row.SaveDirectory))
             Process.Start("explorer.exe", $"\"{row.SaveDirectory}\"");
+    }
+
+    private void ShowUpdateBanner()
+    {
+        string version = _updates.AvailableVersion?.ToString(3) ?? "";
+        switch (_updates.Banner)
+        {
+            case UpdateBannerKind.Ready:
+                UpdateText.Text = $"Đã tải sẵn bản {version}. Bản mới sẽ được dùng từ lần mở app sau. Khởi động lại để dùng ngay; các lượt đang tải sẽ tự tải tiếp.";
+                UpdatePrimaryButton.Content = "Khởi động lại";
+                break;
+            case UpdateBannerKind.ManualDownload:
+                UpdateText.Text = $"Có bản mới {version}. App không tự thay được vì thư mục chứa app cần quyền quản trị: hãy tải bản mới về và thay tệp exe.";
+                UpdatePrimaryButton.Content = "Mở trang tải";
+                break;
+        }
+        UpdateNotesButton.Visibility = _updates.Banner == UpdateBannerKind.Ready && IsWebLink(_updates.PageUrl) ? Visibility.Visible : Visibility.Collapsed;
+        UpdateBanner.Visibility = _updates.Banner == UpdateBannerKind.Hidden ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void OnUpdatePrimary(object sender, RoutedEventArgs e)
+    {
+        if (_updates.Banner == UpdateBannerKind.Ready)
+        {
+            // Đóng như bình thường để lưu tiến độ; App.OnExit thay exe rồi mở lại bản mới.
+            ((App)Application.Current).RestartAfterExit = true;
+            Close();
+        }
+        else
+        {
+            OpenWebLink(_updates.PageUrl);
+        }
+    }
+
+    private void OnUpdateNotes(object sender, RoutedEventArgs e) => OpenWebLink(_updates.PageUrl);
+
+    private void OnUpdateDismiss(object sender, RoutedEventArgs e) => _updates.Dismiss();
+
+    // Link lấy từ phản hồi của GitHub: chỉ mở địa chỉ https, không mở tệp hay giao thức lạ.
+    private static bool IsWebLink(string? url) =>
+        Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps;
+
+    private static void OpenWebLink(string? url)
+    {
+        if (IsWebLink(url)) Process.Start(new ProcessStartInfo(url!) { UseShellExecute = true });
     }
 
     private void OnCopyLink(object sender, ExecutedRoutedEventArgs e) =>

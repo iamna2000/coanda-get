@@ -1,4 +1,4 @@
-# Coanda Get
+﻿# Coanda Get
 
 Trình quản lý tải xuống cho Windows: chia tệp thành nhiều đoạn tải song song, lưu tiến độ liên tục,
 mất mạng thì tự thử lại và tải tiếp đúng từ byte đã dừng, kể cả sau khi tắt app hay mất điện.
@@ -64,6 +64,18 @@ node --test extension/tests
 - `src/IdmFake.App`: giao diện WPF.
 - `tests/IdmFake.Core.Tests`: test với máy chủ HTTP giả lập rớt kết nối, link hết hạn, máy chủ không hỗ trợ Range.
 - `extension`: tiện ích Chrome/Edge (Manifest V3).
+
+## Tự cập nhật
+
+App kiểm tra bản phát hành mới nhất trên GitHub 15 giây sau khi mở, rồi mỗi 6 giờ (tắt được trong Cài đặt). Gặp bản mới, app tải về cạnh tệp exe, kiểm tra kích thước và mã SHA-256 mà GitHub cấp, rồi thay exe khi app thoát. Muốn dùng ngay thì bấm "Khởi động lại" trên thanh báo; các lượt đang tải sẽ tự tải tiếp.
+
+Khi phát hành bản mới:
+
+1. Tăng `<Version>` trong `src/IdmFake.App/IdmFake.App.csproj` (semver, chỉ tăng).
+2. `dotnet publish src/IdmFake.App -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o publish`
+3. Tạo bản phát hành với tag `vX.Y.Z` và đính kèm exe đặt tên đúng `CoandaGet-X.Y.Z-win-x64.exe` (khác tên thì app không nhận).
+
+App chỉ tự thay exe khi chạy từ bản phát hành một tệp và thư mục chứa exe ghi được. Đặt trong thư mục cần quyền quản trị (như Program Files) thì app chỉ báo để người dùng tự tải. Tiện ích trình duyệt cài dạng "Load unpacked" không tự cập nhật.
 
 ## Giấy phép
 
