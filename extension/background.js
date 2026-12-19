@@ -64,9 +64,17 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   if (!ok) await showFailureBadge();
 });
 
+// Lượt tải mới thật sự chỉ vừa bắt đầu vài giây trước. 60 giây chừa cho hộp thoại chậm hoặc máy bận.
+const MAX_NEW_DOWNLOAD_AGE_MS = 60_000;
+
 /** Quyết định có chuyển lượt tải sang app không (logic thuần, có test). */
-function shouldCapture(item, { enabled, minSizeKB }) {
+function shouldCapture(item, { enabled, minSizeKB }, now = Date.now()) {
   if (!enabled) return false;
+  // Lỗi đã gặp: Brave khi khởi động gọi lại sự kiện này cho cả lịch sử tải (314 mục trong 1 phút),
+  // tiện ích gửi hết sang app rồi xóa chúng khỏi lịch sử trình duyệt. Chỉ nhận lượt đang chạy và vừa bắt đầu.
+  if (item.state && item.state !== "in_progress") return false;
+  const started = Date.parse(item.startTime);
+  if (!Number.isFinite(started) || now - started > MAX_NEW_DOWNLOAD_AGE_MS) return false;
   const url = item.finalUrl || item.url;
   // blob:, data: chỉ tồn tại trong trang: app không tải lại được, để trình duyệt tự tải.
   if (!url || !/^https?:/i.test(url)) return false;

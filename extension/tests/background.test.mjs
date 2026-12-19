@@ -51,6 +51,8 @@ const item = {
   referrer: "https://files.example.com/",
   filename: "big-archive.rar",
   totalBytes: 209007608202,
+  state: "in_progress",
+  startTime: new Date().toISOString(),
 };
 
 test("chặn ở onDeterminingFilename (trước hộp thoại Lưu thành), không dùng onCreated", () => {
@@ -99,5 +101,22 @@ test("tắt tự bắt, link blob:, tệp nhỏ hơn ngưỡng: không gửi san
     const { suggestCount } = await fire(listeners, it);
     assert.equal(suggestCount, 1);
     assert.equal(calls.fetch.length, 0);
+  }
+});
+
+test("lịch sử tải mà trình duyệt gọi lại khi khởi động: không gửi sang app, không hủy, không xóa", async () => {
+  const hoursAgo = new Date(Date.now() - 3 * 3600_000).toISOString();
+  for (const old of [
+    { ...item, state: "complete", startTime: hoursAgo },
+    { ...item, state: "interrupted", startTime: hoursAgo },
+    { ...item, state: "in_progress", startTime: hoursAgo }, // lượt dở từ phiên trước được trình duyệt nạp lại
+    { ...item, startTime: undefined },
+  ]) {
+    const { calls, listeners } = load();
+    const { suggestCount } = await fire(listeners, old);
+    assert.equal(suggestCount, 1);
+    assert.equal(calls.fetch.length, 0);
+    assert.deepEqual(calls.cancel, []);
+    assert.deepEqual(calls.erase, []);
   }
 });
