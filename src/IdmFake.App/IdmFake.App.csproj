@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\IdmFake.Core\IdmFake.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>CoandaGet</AssemblyName>
+    <Version>0.1.0</Version>
+    <Product>Coanda Get</Product>
+    <AssemblyTitle>Coanda Get</AssemblyTitle>
+    <ApplicationIcon>Assets\CoandaGet.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\CoandaGet.ico" />
+  </ItemGroup>
+
+</Project>

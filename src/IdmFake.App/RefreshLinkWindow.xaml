@@ -1,0 +1,19 @@
+<Window x:Class="IdmFake.App.RefreshLinkWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource AppWindow}"
+        Title="Cập nhật link" Width="560" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <StackPanel Margin="20">
+        <TextBlock x:Name="FileText" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock TextWrapping="Wrap" LineHeight="20" Margin="0,0,0,12"
+                   Text="Dùng khi link cũ hết hạn (thường gặp ở link có chữ ký, link từ Google Drive, Mediafire...). Mở lại trang tải trong trình duyệt, lấy link mới và dán vào đây. Phần đã tải được giữ nguyên; nếu tệp trên máy chủ khác tệp cũ, app sẽ báo lỗi thay vì ghép sai dữ liệu."/>
+        <TextBlock Style="{StaticResource Label}" Text="Link mới"/>
+        <TextBox x:Name="UrlBox"/>
+        <TextBlock x:Name="ErrorText" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Hủy" IsCancel="True" Margin="0,0,8,0"/>
+            <Button Content="Cập nhật và tải tiếp" IsDefault="True" Style="{StaticResource PrimaryButton}" Click="OnOk"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
