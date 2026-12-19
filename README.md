@@ -64,3 +64,7 @@ node --test extension/tests
 - `src/IdmFake.App`: giao diện WPF.
 - `tests/IdmFake.Core.Tests`: test với máy chủ HTTP giả lập rớt kết nối, link hết hạn, máy chủ không hỗ trợ Range.
 - `extension`: tiện ích Chrome/Edge (Manifest V3).
+
+## Giấy phép
+
+MIT. Xem tệp [LICENSE](LICENSE).
